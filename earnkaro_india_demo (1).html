@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EarnKaro India — Task & Rewards</title>
+<style>
+:root{--green:#16834a;--dark:#123323;--bg:#f4f8f5;--muted:#64746b;--line:#e1ebe4}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#17251d}
+header{background:linear-gradient(135deg,#0e6538,#20a45d);color:white;padding:24px 18px 30px}
+.wrap{max-width:900px;margin:auto}nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:21px}.tag{font-size:12px;opacity:.9}
+.hero{padding:25px 0 5px}.hero h1{font-size:29px;margin:0 0 8px}.hero p{margin:0;line-height:1.5;opacity:.94}
+main{max-width:900px;margin:-4px auto 40px;padding:0 14px}
+.balance{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 6px 20px #173b2410}
+.balance small{color:var(--muted)}.points{font-size:28px;font-weight:800;color:var(--green);margin-top:5px}
+.pill{background:#e7f6ec;color:#146c3d;padding:8px 11px;border-radius:30px;font-size:12px;font-weight:700}
+h2{font-size:20px;margin:25px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.task{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}
+.task .emoji{font-size:25px}.task h3{font-size:16px;margin:9px 0 6px}.task p{font-size:13px;color:var(--muted);line-height:1.45;min-height:38px}
+.reward{font-weight:700;color:var(--green);font-size:14px;margin:10px 0}
+button{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 14px;font-weight:700;cursor:pointer;width:100%}
+button:disabled{background:#9aa9a0;cursor:not-allowed}
+.notice{margin-top:18px;background:#fff8e6;border:1px solid #f2dfaa;padding:14px;border-radius:12px;font-size:13px;line-height:1.5;color:#674d12}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#183c29;color:white;padding:11px 16px;border-radius:10px;display:none;max-width:90%;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><div class="logo">🌱 EarnKaro India</div><div class="tag">TASK • LEARN • REWARD</div></nav>
+<div class="hero"><h1>छोटे काम, छोटे रिवॉर्ड!</h1><p>उपलब्ध टास्क देखें, निर्देश पढ़ें और डेमो पॉइंट्स कमाएँ।</p></div>
+</div></header>
+<main>
+<section class="balance">
+ <div><small>आपका डेमो बैलेंस</small><div class="points"><span id="balance">0</span> पॉइंट्स</div></div>
+ <div class="pill">प्रोटोटाइप अकाउंट</div>
+</section>
+<h2>आज के टास्क</h2>
+<section class="grid" id="tasks">
+ <article class="task" data-id="profile" data-points="10"><div class="emoji">👤</div><h3>प्रोफाइल पूरी करें</h3><p>अपना नाम और पसंदीदा काम चुनने का अभ्यास करें।</p><div class="reward">+10 डेमो पॉइंट्स</div><button>टास्क पूरा करें</button></article>
+ <article class="task" data-id="quiz" data-points="15"><div class="emoji">🧠</div><h3>छोटा सामान्य ज्ञान क्विज़</h3><p>एक आसान सवाल का जवाब देकर सीखें।</p><div class="reward">+15 डेमो पॉइंट्स</div><button>टास्क पूरा करें</button></article>
+ <article class="task" data-id="safety" data-points="10"><div class="emoji">🛡️</div><h3>ऑनलाइन सुरक्षा पढ़ें</h3><p>OTP और पासवर्ड सुरक्षित रखने के नियम पढ़ें।</p><div class="reward">+10 डेमो पॉइंट्स</div><button>टास्क पूरा करें</button></article>
+ <article class="task" data-id="feedback" data-points="20"><div class="emoji">💬</div><h3>फीडबैक दें</h3><p>वेबसाइट को बेहतर बनाने के लिए एक सुझाव सोचें।</p><div class="reward">+20 डेमो पॉइंट्स</div><button>टास्क पूरा करें</button></article>
+</section>
+<h2>बैंक अकाउंट से निकासी</h2>
+<section class="task">
+ <div class="emoji">🏦</div><h3>न्यूनतम निकासी: ₹200</h3>
+ <p>जब असली रिवॉर्ड बैलेंस ₹200 या उससे अधिक होगा, तब यूज़र बैंक ट्रांसफर के लिए अनुरोध कर सकेगा।</p>
+ <label for="withdrawAmount" style="display:block;font-size:13px;margin:10px 0 6px">निकासी राशि (₹)</label>
+ <input id="withdrawAmount" type="number" min="200" step="1" placeholder="कम से कम 200" style="width:100%;padding:11px;border:1px solid #d7e3da;border-radius:9px;margin-bottom:10px">
+ <button id="withdrawBtn" type="button">निकासी अनुरोध (डेमो)</button>
+ <p id="withdrawMsg" style="min-height:18px;margin-bottom:0"></p>
+</section>
+<div class="notice"><strong>जरूरी सूचना:</strong> यह शुरुआती डेमो वेबसाइट है। यहाँ दिखने वाले पॉइंट्स केवल परीक्षण के लिए हैं—इनकी कोई नकद कीमत नहीं है और अभी वास्तविक बैंक भुगतान उपलब्ध नहीं है। न्यूनतम निकासी सीमा ₹200 रखी गई है। असली भुगतान शुरू करने से पहले वैध टास्क पार्टनर, भुगतान बजट, सत्यापित बैंक-पेमेंट व्यवस्था, नियम व शर्तें, गोपनीयता नीति और सुरक्षित सर्वर जोड़ने होंगे। बैंक अकाउंट नंबर, IFSC, OTP या पासवर्ड इस डेमो में दर्ज न करें।</div>
+</main>
+<footer>© 2026 EarnKaro India • Demo version</footer>
+<div id="toast"></div>
+<script>
+const balanceEl=document.getElementById('balance');
+const toast=document.getElementById('toast');
+let balance=Number(localStorage.getItem('eki_demo_balance')||0);
+let done=JSON.parse(localStorage.getItem('eki_demo_done')||'[]');
+function render(){
+ balanceEl.textContent=balance;
+ document.querySelectorAll('.task').forEach(card=>{
+  const btn=card.querySelector('button');
+  if(done.includes(card.dataset.id)){btn.textContent='पूरा हो चुका';btn.disabled=true;}
+ });
+}
+document.querySelectorAll('.task button').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const card=btn.closest('.task'),id=card.dataset.id;
+  if(done.includes(id))return;
+  const points=Number(card.dataset.points);
+  done.push(id);balance+=points;
+  localStorage.setItem('eki_demo_balance',String(balance));
+  localStorage.setItem('eki_demo_done',JSON.stringify(done));
+  render();toast.textContent='शाबाश! '+points+' डेमो पॉइंट्स जुड़ गए।';toast.style.display='block';
+  setTimeout(()=>toast.style.display='none',2400);
+ });
+});
+render();
+</script>
+</body>
+</html>
